@@ -64,7 +64,12 @@ At this point, a browser window will open for you to authenticate by logging int
 
 2. Filter to select just the project you are working on, and rename the object.
 
-```{r search-show}
+```{r search-hide, echo = FALSE}
+reef_survey <- surveys %>%
+  filter(id == "a880043a-3f6a-4b33-959b-711a1c9a6d5b")
+```
+
+```{r search-show, eval = FALSE}
 reef_survey <- surveys %>%
   filter(name == "MERMAID Reef Surveys (training only)")
 ```

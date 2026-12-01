@@ -65,6 +65,8 @@ At this point, a browser window will open for you to authenticate by logging int
 2. Filter to select just the project you are working on, and rename the object.
 
 
+
+
 ``` r
 reef_survey <- surveys %>%
   filter(name == "MERMAID Reef Surveys (training only)")
@@ -111,8 +113,8 @@ fish_template_and_options[["Template"]]
 ## #   Depth * <chr>, Transect number * <chr>, Transect label <chr>,
 ## #   Transect length surveyed * <chr>, Width * <chr>, Fish size bin * <chr>,
 ## #   Reef slope <chr>, Visibility <chr>, Current <chr>, Relative depth <chr>,
-## #   Tide <chr>, Sample unit notes <chr>, Observer emails * <chr>, Fish name * <chr>,
-## #   …
+## #   Tide <chr>, Sample unit notes <chr>, Observer emails * <chr>,
+## #   Fish name * <chr>, Size * <chr>, Count * <chr>
 ```
 
 Or if you want to investigate the column names in R, you can use the code below:
@@ -201,18 +203,18 @@ fishbelt_data
 
 ```
 ## # A tibble: 10 × 8
-##    SiteID Depth Transect_length Width Transect_number `Fish species`          Size_cm
-##     <dbl> <dbl>           <dbl> <dbl>           <dbl> <chr>                     <dbl>
-##  1   1208     5               5     5               1 Parupeneus multifaskia…      15
-##  2   1208     5               5    20               1 Acanthurus bariene           37
-##  3   1208     5               5    20               1 Platax teira                 37
-##  4   1208     5               5    20               1 Bolbometopon muricatum      120
-##  5   1208     5               5    20               1 Parupeneus indikus           36
-##  6   1208     5               5     5               1 Acanthurus auranticavus      17
-##  7   1208     5               5    20               1 Plectorhinchus chaetod…      36
-##  8   1208     5               5     5               1 Zanclus cornutus             10
-##  9   1208     5               5    20               1 Variola albimarginata        36
-## 10   1208     5               5    20               1 Lutjanus sp.                 36
+##    SiteID Depth Transect_length Width Transect_number `Fish species`    Size_cm
+##     <dbl> <dbl>           <dbl> <dbl>           <dbl> <chr>               <dbl>
+##  1   1208     5               5     5               1 Parupeneus multi…      15
+##  2   1208     5               5    20               1 Acanthurus barie…      37
+##  3   1208     5               5    20               1 Platax teira           37
+##  4   1208     5               5    20               1 Bolbometopon mur…     120
+##  5   1208     5               5    20               1 Parupeneus indik…      36
+##  6   1208     5               5     5               1 Acanthurus auran…      17
+##  7   1208     5               5    20               1 Plectorhinchus c…      36
+##  8   1208     5               5     5               1 Zanclus cornutus       10
+##  9   1208     5               5    20               1 Variola albimarg…      36
+## 10   1208     5               5    20               1 Lutjanus sp.           36
 ## # ℹ 1 more variable: Abundance <dbl>
 ```
 
@@ -375,11 +377,12 @@ names(fishbelt_data)
 ```
 
 ```
-##  [1] "SiteID"            "Depth"             "Transect_length"   "Width"            
-##  [5] "Transect_number"   "Fish species"      "Size_cm"           "Abundance"        
-##  [9] "Zone"              "Year"              "Month"             "Day"              
-## [13] "Reef_slope"        "visibility"        "current"           "Width *"          
-## [17] "Fish size bin *"   "Observer emails *"
+##  [1] "SiteID"            "Depth"             "Transect_length"  
+##  [4] "Width"             "Transect_number"   "Fish species"     
+##  [7] "Size_cm"           "Abundance"         "Zone"             
+## [10] "Year"              "Month"             "Day"              
+## [13] "Reef_slope"        "visibility"        "current"          
+## [16] "Width *"           "Fish size bin *"   "Observer emails *"
 ```
 
 Don't worry if you don't have any of `Sample time`, `Transect label`, `Relative depth`, `Tide`, `Sample unit notes` information, because none of them are required. It will not prevent you from importing (ingesting) your data into MERMAID. However, if you have those data, it is strongly recommended to add them as well.
@@ -427,9 +430,10 @@ fishbelt_data
 ##  9     1208 Control                         2021                      3
 ## 10     1208 Control                         2021                      3
 ## # ℹ 13 more variables: `Sample date: Day *` <dbl>, `Depth *` <dbl>,
-## #   `Transect number *` <dbl>, `Transect length surveyed *` <dbl>, `Width *` <chr>,
-## #   `Fish size bin *` <dbl>, `Reef slope` <chr>, Visibility <chr>, Current <chr>,
-## #   `Observer emails *` <chr>, `Fish name *` <chr>, `Size *` <dbl>, `Count *` <dbl>
+## #   `Transect number *` <dbl>, `Transect length surveyed *` <dbl>,
+## #   `Width *` <chr>, `Fish size bin *` <dbl>, `Reef slope` <chr>,
+## #   Visibility <chr>, Current <chr>, `Observer emails *` <chr>,
+## #   `Fish name *` <chr>, `Size *` <dbl>, `Count *` <dbl>
 ```
 
 ### Address errors and warnings
@@ -525,9 +529,9 @@ mermaid_import_check_options(fishbelt_data, fish_template_and_options, "Width *"
 
 ```
 ## # A tibble: 1 × 3
-##   data_value                                    closest_choice                  match
-##   <chr>                                         <chr>                           <lgl>
-## 1 Mixed: >=10 cm & <35 cm @ 5 m, >=35 cm @ 20 m mixed: >=10 cm & <35 cm @ 5 m,… TRUE
+##   data_value                                    closest_choice            match
+##   <chr>                                         <chr>                     <lgl>
+## 1 Mixed: >=10 cm & <35 cm @ 5 m, >=35 cm @ 20 m mixed: >=10 cm & <35 cm … TRUE
 ```
 
 ``` r
