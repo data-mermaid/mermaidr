@@ -33,7 +33,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: sparkgeo/github-actions/.github/actions/github-actionlint@a5647a7330aed6f5706430181cb7a96833b0d1ed
+      - uses: sparkgeo/github-actions/.github/actions/github-actionlint@0f10098dd05a6c1bb886f061ac8e1fba4a92a524
 
   # Static security analysis of workflow/action YAML with zizmor.
   # Uploads SARIF findings to the Security tab.
@@ -53,6 +53,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: sparkgeo/github-actions/.github/actions/zizmor@a5647a7330aed6f5706430181cb7a96833b0d1ed
+      - uses: sparkgeo/github-actions/.github/actions/zizmor@0f10098dd05a6c1bb886f061ac8e1fba4a92a524
         with:
           advanced-security: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
