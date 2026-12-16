@@ -170,9 +170,9 @@ publicly available for these methods.</p>
 <p>We are able to see the data policy of projects and methods by looking
 at the <code>data_policy_*</code> columns of <code>vo_projects</code>.
 For example, focusing on benthic PIT and fishbelt, we can see that the
-ACEH_EAST COAST_2022 project has summary data publicly available for
-fishbelt and benthic PIT, while the BAF 1 - 2020 project has public data
-available for only benthic PIT.</p>
+VOI - 20/22 project has summary data publicly available for fishbelt and
+benthic PIT, while the BAF 1 - 2020 project has public data available
+for only benthic PIT.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org" class="external-link">tidyverse</a></span><span class="op">)</span></span>
 <span></span>
@@ -186,13 +186,13 @@ available for only benthic PIT.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2022 DamaWISH endline survey      Public Summary       Public Summary        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Aceh East Coast 2019              Public Summary       Public Summary        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> ACEH_EAST COAST_2022              Public Summary       Public Summary        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Aceh Jaya MPA 2020                Private              Private               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Aceh Jaya MPA 2022                Public Summary       Private               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Aceh (Weh &amp; Aceh Besar) 2019      Private              Private               </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Aceh Jaya MPA 2020                Public Summary       Public Summary        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Aceh Jaya MPA 2022                Public Summary       Public Summary        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Aceh (Weh &amp; Aceh Besar) 2019      Public Summary       Public Summary        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> BAF 1 - 2020                      Private              Public Summary        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Karimunjawa NP 2019               Private              Private               </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> Pulau Weh 2022                    Public Summary       Public Summary        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> Pulau Weh 2025                    Private              Private               </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> Pulau Weh 2025                    Public Summary       Public Summary        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> Taka Bonerate 2015                Private              Private               </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> Taka Bonerate NP-2019             Private              Private               </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">15</span> Taka Bonerate NP-2021             Private              Private               </span></span>
@@ -211,7 +211,7 @@ for it:</p>
 <span></span>
 <span><span class="va">projects_public_benthic</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">name</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 10 × 1</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 14 × 1</span></span></span>
 <span><span class="co">#&gt;    name                                                        </span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                       </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2019_Dama Bureta Waibula and Dawasamu-WISH ecological survey</span></span>
@@ -219,11 +219,15 @@ for it:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 2022 DamaWISH endline survey                                </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> Aceh East Coast 2019                                        </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> ACEH_EAST COAST_2022                                        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> BAF 1 - 2020                                                </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Pulau Weh 2022                                              </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Taka Bonerate NP-2024                                       </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> VOI - 2019                                                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> VOI - 20/22</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Aceh Jaya MPA 2020                                          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Aceh Jaya MPA 2022                                          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Aceh (Weh &amp; Aceh Besar) 2019                                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> BAF 1 - 2020                                                </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Pulau Weh 2022                                              </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> Pulau Weh 2025                                              </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> Taka Bonerate NP-2024                                       </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> VOI - 2019                                                  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">14</span> VOI - 20/22</span></span></code></pre></div>
 <p>And then by querying for public summary data, using
 <code><a href="../reference/mermaid_get_project_data.html">mermaid_get_project_data()</a></code>, specifying the “benthicpit”
 method with “sampleevents” data. The key to accessing public summary
@@ -235,7 +239,7 @@ returns the data <em>if</em> the data policy allows it.</p>
 <span>  <span class="fu"><a href="../reference/mermaid_get_project_data.html">mermaid_get_project_data</a></span><span class="op">(</span><span class="st">"benthicpit"</span>, <span class="st">"sampleevents"</span>, token <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">benthic_data</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 173 × 64</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 239 × 79</span></span></span>
 <span><span class="co">#&gt;    id           project project_admins country contact_link tags  site  latitude</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2f0585c1-eb… 2019_D… Yashika Nand;… Fiji    https://dat… WCS … Dawa…    -<span style="color: #BB0000;">17.6</span></span></span>
@@ -248,8 +252,8 @@ returns the data <em>if</em> the data policy allows it.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 667d3889-8b… 2019_D… Yashika Nand;… Fiji    https://dat… WCS … BuC1     -<span style="color: #BB0000;">17.6</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 2ad1dcc7-f6… 2019_D… Yashika Nand;… Fiji    https://dat… WCS … WaiE5    -<span style="color: #BB0000;">17.8</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 5acdc013-75… 2019_D… Yashika Nand;… Fiji    https://dat… WCS … Dawa…    -<span style="color: #BB0000;">17.6</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 163 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 56 more variables: longitude &lt;dbl&gt;, reef_exposure &lt;chr&gt;, reef_type &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 229 more rows</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 71 more variables: longitude &lt;dbl&gt;, reef_exposure &lt;chr&gt;, reef_type &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   reef_zone &lt;chr&gt;, tide &lt;chr&gt;, visibility &lt;chr&gt;, current &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   depth_avg &lt;dbl&gt;, depth_sd &lt;dbl&gt;, management &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   management_secondary &lt;chr&gt;, management_est_year &lt;dbl&gt;,</span></span></span>
@@ -294,8 +298,8 @@ according to whether it’s below 10%, between 10% and 30%, or above
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
 <span><span class="co">#&gt;   threshold                      n  prop</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Above 30% hard coral cover    68 0.544</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Midrange 10-30% cover         57 0.456</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Above 30% hard coral cover    97 0.610</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Midrange 10-30% cover         62 0.390</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Below 10% cover                0 0</span></span></code></pre></div>
 <p>We’d also like to see the distribution of these values - for example,
 what do those 10 - 30% coverages actually look like?</p>
@@ -366,7 +370,7 @@ treat sites as the replicates per country.</p>
 <span><span class="co">#&gt;   country   n_sites hard_coral_average hard_coral_sd hard_coral_se</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Fiji           57               29.9         13.7           1.82</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Indonesia      53               38.6         12.2           1.68</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Indonesia      87               41.5         13.9           1.49</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Kenya           5               28.1          7.17          3.21</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Tanzania       10               40.3         17.4           5.51</span></span></code></pre></div>
 <p>Now that we’ve calculated the average hard coral cover and standard
@@ -414,15 +418,18 @@ calculating the average hard coral cover by year by country.</p>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">hard_coral_by_country_by_year</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 3</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 9 × 3</span></span></span>
 <span><span class="co">#&gt;   country    year hard_coral_average</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Fiji       <span style="text-decoration: underline;">2</span>019               22.1</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Fiji       <span style="text-decoration: underline;">2</span>022               30.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Indonesia  <span style="text-decoration: underline;">2</span>022               48.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Indonesia  <span style="text-decoration: underline;">2</span>024               35.0</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Kenya      <span style="text-decoration: underline;">2</span>020               28.1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Tanzania   <span style="text-decoration: underline;">2</span>020               40.7</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Indonesia  <span style="text-decoration: underline;">2</span>019               43.0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Indonesia  <span style="text-decoration: underline;">2</span>020               44.7</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Indonesia  <span style="text-decoration: underline;">2</span>022               48.9</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Indonesia  <span style="text-decoration: underline;">2</span>024               35.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Indonesia  <span style="text-decoration: underline;">2</span>025               47.7</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> Kenya      <span style="text-decoration: underline;">2</span>020               28.1</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">9</span> Tanzania   <span style="text-decoration: underline;">2</span>020               40.7</span></span></code></pre></div>
 <p>In the <code>hard_coral_by_country_by_year</code> data frame, you can
 see that some countries only have one year of data. We will remove those
 countries.</p>
@@ -433,13 +440,16 @@ countries.</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="op">-</span><span class="va">n</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">hard_coral_by_country_by_year</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 4 × 3</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 3</span></span></span>
 <span><span class="co">#&gt;   country    year hard_coral_average</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Fiji       <span style="text-decoration: underline;">2</span>019               22.1</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Fiji       <span style="text-decoration: underline;">2</span>022               30.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Indonesia  <span style="text-decoration: underline;">2</span>022               48.9</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Indonesia  <span style="text-decoration: underline;">2</span>024               35.0</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Indonesia  <span style="text-decoration: underline;">2</span>019               43.0</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Indonesia  <span style="text-decoration: underline;">2</span>020               44.7</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Indonesia  <span style="text-decoration: underline;">2</span>022               48.9</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Indonesia  <span style="text-decoration: underline;">2</span>024               35.6</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Indonesia  <span style="text-decoration: underline;">2</span>025               47.7</span></span></code></pre></div>
 <p>Now, we are ready to present the data in a line plot.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span></span>
@@ -470,18 +480,21 @@ available summary data for it.</p>
 <span></span>
 <span><span class="va">projects_public_fishbelt</span> <span class="op"><a href="../reference/pipe.html">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span><span class="va">name</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 9 × 1</span></span></span>
-<span><span class="co">#&gt;   name                                                  </span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2022_BAF and WISH coral reef surveys in Tailevu_Ovalau</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2022 DamaWISH endline survey                          </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Aceh East Coast 2019                                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> ACEH_EAST COAST_2022                                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Aceh Jaya MPA 2022                                    </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Pulau Weh 2022                                        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Taka Bonerate NP-2024                                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> VOI - 2019                                            </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">9</span> VOI - 20/22</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 12 × 1</span></span></span>
+<span><span class="co">#&gt;    name                                                  </span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 2022_BAF and WISH coral reef surveys in Tailevu_Ovalau</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 2022 DamaWISH endline survey                          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> Aceh East Coast 2019                                  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> ACEH_EAST COAST_2022                                  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> Aceh Jaya MPA 2020                                    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> Aceh Jaya MPA 2022                                    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> Aceh (Weh &amp; Aceh Besar) 2019                          </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> Pulau Weh 2022                                        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> Pulau Weh 2025                                        </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> Taka Bonerate NP-2024                                 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> VOI - 2019                                            </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> VOI - 20/22</span></span></code></pre></div>
 <p>Next, we query for public summary data, again using
 <code>mermaid_get_project_data</code> to get “sampleevents” data, this
 time specifying the “fishbelt” method:</p>
@@ -490,7 +503,7 @@ time specifying the “fishbelt” method:</p>
 <span>  <span class="fu"><a href="../reference/mermaid_get_project_data.html">mermaid_get_project_data</a></span><span class="op">(</span><span class="st">"fishbelt"</span>, <span class="st">"sampleevents"</span>, token <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">fishbelt_data</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 150 × 150</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 215 × 160</span></span></span>
 <span><span class="co">#&gt;    id           project project_admins country contact_link tags  site  latitude</span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 076c9b66-d3… 2022_B… Yashika Nand;… Fiji    https://dat… Vibr… WaiE4    -<span style="color: #BB0000;">17.8</span></span></span>
@@ -503,8 +516,8 @@ time specifying the “fishbelt” method:</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 153ed068-a9… 2022_B… Yashika Nand;… Fiji    https://dat… Vibr… BuE6     -<span style="color: #BB0000;">17.7</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 7ff1a5f0-dc… 2022_B… Yashika Nand;… Fiji    https://dat… Vibr… NAOB…    -<span style="color: #BB0000;">17.6</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 50cbd497-24… 2022_B… Yashika Nand;… Fiji    https://dat… Vibr… NA05     -<span style="color: #BB0000;">17.7</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 140 more rows</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 142 more variables: longitude &lt;dbl&gt;, reef_exposure &lt;chr&gt;, reef_type &lt;chr&gt;,</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 205 more rows</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 152 more variables: longitude &lt;dbl&gt;, reef_exposure &lt;chr&gt;, reef_type &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   reef_zone &lt;chr&gt;, tide &lt;chr&gt;, visibility &lt;chr&gt;, current &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   depth_avg &lt;dbl&gt;, depth_sd &lt;dbl&gt;, management &lt;chr&gt;,</span></span></span>
 <span><span class="co">#&gt; <span style="color: #949494;">#   management_secondary &lt;chr&gt;, management_est_year &lt;dbl&gt;,</span></span></span>
@@ -577,7 +590,7 @@ and present it in a bar plot.</p>
 <span><span class="co">#&gt;   country   n_sites fish_biomass_average fish_biomass_sd fish_biomass_se</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Fiji           27                 842.            500.            96.1</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Indonesia      56                 421.            190.            25.4</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Indonesia      87                 354.            208.            22.3</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Tanzania       36                 238.            212.            35.4</span></span>
 <span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">fish_biomass_by_country</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">country</span>, y <span class="op">=</span> <span class="va">fish_biomass_average</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
@@ -617,16 +630,18 @@ the sample date, and extract the year.</p>
 <span>  <span class="op">)</span></span>
 <span></span>
 <span><span class="va">fishbelt_biomass_by_country_by_year</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 7 × 3</span></span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 9 × 3</span></span></span>
 <span><span class="co">#&gt;   country    year fish_biomass_average</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Fiji       <span style="text-decoration: underline;">2</span>022                842. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Indonesia  <span style="text-decoration: underline;">2</span>019                785. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Indonesia  <span style="text-decoration: underline;">2</span>022                514. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Indonesia  <span style="text-decoration: underline;">2</span>024                363. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Tanzania   <span style="text-decoration: underline;">2</span>019                330. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Tanzania   <span style="text-decoration: underline;">2</span>022                348. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Tanzania   <span style="text-decoration: underline;">2</span>023                 70.6</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Indonesia  <span style="text-decoration: underline;">2</span>019                653. </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Indonesia  <span style="text-decoration: underline;">2</span>020                373. </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> Indonesia  <span style="text-decoration: underline;">2</span>022                514. </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> Indonesia  <span style="text-decoration: underline;">2</span>024                363. </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> Indonesia  <span style="text-decoration: underline;">2</span>025                223. </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> Tanzania   <span style="text-decoration: underline;">2</span>019                330. </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> Tanzania   <span style="text-decoration: underline;">2</span>022                348. </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">9</span> Tanzania   <span style="text-decoration: underline;">2</span>023                 70.6</span></span></code></pre></div>
 <p>Again, we will only use data from countries with more than one year
 of data, and visualize it in a line plot.</p>
 <div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
