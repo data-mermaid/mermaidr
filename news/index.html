@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">mermaidr</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">2.0.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">2.0.3</span>
       </span>
     </div>
 
@@ -87,6 +87,10 @@
       <small>Source: <a href="https://github.com/data-mermaid/mermaidr/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="2.0.3" id="mermaidr-203">mermaidr 2.0.3<a class="anchor" aria-label="anchor" href="#mermaidr-203"></a></h2>
+<ul><li>Fix the benthic PIT and benthic LIT obs-vs-SU aggregate-correctness tests (<code>test-mermaid_get_project_data.R</code>): the manual obs aggregation now excludes the “Other” benthic category and divides by the sum of the remaining categories’ lengths, matching the API’s SU <code>percent_cover_benthic_category</code>, which excludes “Other” and renormalises over the remaining categories. Previously the tests included “Other” and divided by the full transect length, so they failed whenever a transect contained “Other” observations. Not relevant for most users (test-only).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="2.0.2" id="mermaidr-202">mermaidr 2.0.2<a class="anchor" aria-label="anchor" href="#mermaidr-202"></a></h2>
 <ul><li>Fix <code><a href="../reference/mermaid_get_project_data.html">mermaid_get_project_data()</a></code> erroring with “Names must be unique” (duplicated <code>bleaching_status</code>) on benthic PIT and benthic LIT observations, now that the API returns both the <code>bleaching_status</code> value and <code>bleaching_status_name</code>. Any cases where both <code>{x}</code> and <code>{x}_name</code> appear at this stage, both are kept.</li>
