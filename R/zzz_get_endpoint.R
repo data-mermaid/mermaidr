@@ -139,6 +139,10 @@ strip_name_suffix <- function(results, endpoint) {
   # do the same with display_name
   res_names[which(res_names == "display_name")] <- "display_NAME"
 
+  # and bleaching_status_name, since benthicpit/benthiclit obs return both the
+  # bleaching_status value and bleaching_status_name
+  res_names[which(res_names == "bleaching_status_name")] <- "bleaching_status_NAME"
+
   # Then remove _name from any of the names
   res_names <- gsub("_name", "", res_names)
 
