@@ -1,6 +1,6 @@
 # mermaidr 2.0.2
 
-* Fix `mermaid_get_project_data()` erroring with "Names must be unique" (duplicated `bleaching_status`) on benthic PIT and benthic LIT observations, now that the API returns both the `bleaching_status` value and `bleaching_status_name`. `bleaching_status_name` is kept alongside the value, as is already done for `score`/`score_name` and `display`/`display_name`.
+* Fix `mermaid_get_project_data()` erroring with "Names must be unique" (duplicated `bleaching_status`) on benthic PIT and benthic LIT observations, now that the API returns both the `bleaching_status` value and `bleaching_status_name`. Any cases where both `{x}` and `{x}_name` appear at this stage, both are kept.
 
 # mermaidr 2.0.1
 
