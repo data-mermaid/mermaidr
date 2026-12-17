@@ -195,11 +195,17 @@ aggregate_ses_biomass_avg_long <- function(ses, aggregate_cols = c("trophic_grou
 ## Obs to SUs
 
 calculate_lit_obs_percent_cover_long <- function(obs) {
+  # As with PIT, the API's SU benthic percent cover excludes "Other" and
+  # renormalises over the remaining categories, so the denominator is the sum of
+  # non-"Other" lengths, not the full transect total_length. Mirror that here.
   obs_agg <- obs %>%
-    dplyr::group_by(.data$fake_sample_unit_id, .data$benthic_category, .data$total_length) %>%
+    dplyr::filter(.data$benthic_category != "Other") %>%
+    dplyr::group_by(.data$fake_sample_unit_id) %>%
+    dplyr::mutate(su_length = sum(.data$length, na.rm = TRUE)) %>%
+    dplyr::group_by(.data$fake_sample_unit_id, .data$benthic_category, .data$su_length) %>%
     dplyr::summarise(length_sum = sum(.data$length, na.rm = TRUE), .groups = "drop") %>%
-    dplyr::mutate(percent_cover_benthic_category = round(.data$length_sum * 100 / .data$total_length, 2)) %>%
-    dplyr::select(-dplyr::all_of(c("total_length", "length_sum"))) %>%
+    dplyr::mutate(percent_cover_benthic_category = round(.data$length_sum * 100 / .data$su_length, 2)) %>%
+    dplyr::select(-dplyr::all_of(c("su_length", "length_sum"))) %>%
     tidyr::pivot_wider(
       names_from = "benthic_category",
       values_from = "percent_cover_benthic_category"
@@ -249,14 +255,20 @@ aggregate_ses_percent_cover_avg_long <- function(ses, sus_agg) {
 # Benthic PIT ----
 
 calculate_pit_obs_percent_cover_long <- function(obs) {
+  # The API's SU benthic percent cover excludes the "Other" category and
+  # renormalises over the remaining ("top") categories, so the denominator is the
+  # sum of non-"Other" interval sizes, not transect_len_surveyed. Mirror that here.
   obs %>%
-    dplyr::group_by(.data$fake_sample_unit_id, .data$benthic_category, .data$transect_len_surveyed) %>%
+    dplyr::filter(.data$benthic_category != "Other") %>%
+    dplyr::group_by(.data$fake_sample_unit_id) %>%
+    dplyr::mutate(su_length = sum(.data$interval_size, na.rm = TRUE)) %>%
+    dplyr::group_by(.data$fake_sample_unit_id, .data$benthic_category, .data$su_length) %>%
     dplyr::summarise(
       interval_size_sum = sum(.data$interval_size, na.rm = TRUE),
       .groups = "drop"
     ) %>%
-    dplyr::mutate(percent_cover_benthic_category = round(.data$interval_size_sum * 100 / .data$transect_len_surveyed, 2)) %>%
-    dplyr::select(-dplyr::all_of(c("interval_size_sum", "transect_len_surveyed"))) %>%
+    dplyr::mutate(percent_cover_benthic_category = round(.data$interval_size_sum * 100 / .data$su_length, 2)) %>%
+    dplyr::select(-dplyr::all_of(c("interval_size_sum", "su_length"))) %>%
     tidyr::pivot_wider(names_from = "benthic_category", values_from = "percent_cover_benthic_category") %>%
     tidyr::pivot_longer(-"fake_sample_unit_id", values_to = "obs") %>%
     dplyr::mutate(

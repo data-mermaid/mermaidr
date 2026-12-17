@@ -1,6 +1,6 @@
 Package: mermaidr
 Title: Interface to the 'MERMAID' API
-Version: 2.0.2
+Version: 2.0.3
 Authors@R: 
     c(person(given = "Sharla",
            family = "Gelfand",

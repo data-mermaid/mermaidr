@@ -1,3 +1,7 @@
+# mermaidr 2.0.3
+
+* Fix the benthic PIT and benthic LIT obs-vs-SU aggregate-correctness tests (`test-mermaid_get_project_data.R`): the manual obs aggregation now excludes the "Other" benthic category and divides by the sum of the remaining categories' lengths, matching the API's SU `percent_cover_benthic_category`, which excludes "Other" and renormalises over the remaining categories. Previously the tests included "Other" and divided by the full transect length, so they failed whenever a transect contained "Other" observations. Not relevant for most users (test-only).
+
 # mermaidr 2.0.2
 
 * Fix `mermaid_get_project_data()` erroring with "Names must be unique" (duplicated `bleaching_status`) on benthic PIT and benthic LIT observations, now that the API returns both the `bleaching_status` value and `bleaching_status_name`. Any cases where both `{x}` and `{x}_name` appear at this stage, both are kept.
