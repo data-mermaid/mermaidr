@@ -1,3 +1,7 @@
+# mermaidr 2.0.2
+
+* Fix `mermaid_get_project_data()` erroring with "Names must be unique" (duplicated `bleaching_status`) on benthic PIT and benthic LIT observations, now that the API returns both the `bleaching_status` value and `bleaching_status_name`. Any cases where both `{x}` and `{x}_name` appear at this stage, both are kept.
+
 # mermaidr 2.0.1
 
 * Changes to support testing the MERMAID API with mermaidr's tests (running them non-interactively against a MERMAID API deployment). These are not relevant for most users:

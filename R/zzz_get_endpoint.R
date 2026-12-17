@@ -132,11 +132,22 @@ strip_name_suffix <- function(results, endpoint) {
     basename()
 
   res_names <- names(results)
-  # Remove any _name suffixes, except score_name since we want to keep both score and score_name
-  # Convert score_name to score_NAME first (so _name isn't removed from it)
-  res_names[which(res_names == "score_name")] <- "score_NAME"
 
-  # do the same with display_name
+  # Find any cases where we have both columns `x` and `x_name`, and want to keep both
+  res_names_check_duplicate <- dplyr::tibble(name = res_names) %>%
+    dplyr::mutate(x = gsub("_name", "", res_names)) %>%
+    dplyr::add_count(x) %>%
+    dplyr::filter(n > 1)
+
+  res_names_keep <- res_names_check_duplicate %>%
+    dplyr::filter(stringr::str_ends(name, "_name")) %>%
+    dplyr::pull(name)
+
+  for (x in res_names_keep) {
+    res_names[which(res_names == x)] <- gsub("_name", "_NAME", x)
+  }
+
+  # Additional columns that we want to explicitly keep:
   res_names[which(res_names == "display_name")] <- "display_NAME"
 
   # Then remove _name from any of the names
